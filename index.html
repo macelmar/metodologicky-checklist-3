@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="cs" data-pohled="mapa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.crossref.org; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Protokol výzkumu pro bakalářské a diplomové práce v psychologii: od výzkumné otázky po interpretaci výsledků, s nástroji a komentáři vedoucích.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#243F86">
+<title>Metodologický checklist</title>
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2e505f54">
+<link rel="stylesheet" href="nastroje.css?v=fd0291b3">
+<link rel="stylesheet" href="tisk.css?v=6952950d">
+</head>
+<body>
+<a class="preskocit" href="#formular">Přeskočit na list</a>
+
+<div id="tabule" class="tb no-print" hidden>
+  <header class="tb-hlava">
+    <button type="button" id="tb-nazev" class="tb-nazev"></button>
+    <span id="tb-ulozeno" class="tb-ulozeno"></span>
+    <span class="tb-zlute">
+    <button type="button" id="tb-oznam" class="tb-zluty" hidden>Oznámení</button>
+    <button type="button" id="tb-dotazy" class="tb-zluty" hidden>Dotazy autora/autorky</button>
+    <button type="button" id="tb-cely" class="tb-zluty" hidden></button>
+    </span>
+    <button type="button" id="tb-sdilet" class="tb-sdilet-tl">Sdílet</button>
+    <details class="nabidka" id="tb-vice">
+      <summary>Více</summary>
+      <div class="nabidka-obsah">
+        <fieldset class="tb-verze">
+          <legend>Druh výzkumu</legend>
+          <label><input type="radio" name="tb-verze" value="q"><span>kvantitativní</span></label>
+          <label><input type="radio" name="tb-verze" value="k"><span>kvalitativní</span></label>
+          <label><input type="radio" name="tb-verze" value="p"><span>přehledová práce</span></label>
+        </fieldset>
+        <fieldset class="tb-verze">
+          <legend>Vzhled</legend>
+          <div class="tb-vzhled" id="tb-vzhled"></div>
+        </fieldset>
+        <button type="button" id="tb-kontrola">Zkontrolovat celý plán</button>
+        <button type="button" id="tb-komentare-seznam">Komentáře <span class="pocet zluty" id="tb-pocet-k"></span></button>
+        <button type="button" id="tb-vse">Všechny nástroje</button>
+        <button type="button" id="tb-soubory">Listy a soubory</button>
+        <button type="button" id="tb-zpet">Vrátit poslední změnu</button>
+        <button type="button" id="tb-znovu" hidden>Zopakovat vrácenou změnu</button>
+        <button type="button" id="tb-ukazka">Ukázka vyplněného plánu</button>
+        <button type="button" id="tb-klasicky">Klasický režim: celý list najednou</button>
+        <button type="button" id="tb-ostrance">O stránce a ukládání</button>
+      </div>
+    </details>
+  </header>
+  <div id="tb-oznameni" class="tb-oznameni"></div>
+  <h1 class="sr">Metodologický checklist: plán výzkumu</h1>
+  <div id="tb-plocha" class="tb-plocha" role="region" aria-label="Oddíly plánu"></div>
+  <section id="tb-plan" class="tb-plan" aria-label="Celý plán" hidden><div id="tb-rada" class="tb-rada"></div></section>
+  <button type="button" id="tb-pokracovat" class="tb-hlavni tb-pokracovat"></button>
+  <button type="button" id="tb-vlevo" class="tb-soused" aria-label="Předchozí otázka"></button>
+  <button type="button" id="tb-vpravo" class="tb-soused" aria-label="Další otázka"></button>
+  <main id="tb-editor" class="tb-editor" aria-label="Otázka"></main>
+</div>
+<div id="tb-zaclona" class="tb-zaclona no-print"></div>
+<header class="hlavicka no-print">
+  <div class="hlavicka-obsah">
+    <h1 class="znacka"><img src="ikona.svg" alt="" width="28" height="28"><span>Metodologický checklist</span></h1>
+    <fieldset class="verze-prepinac">
+      <legend class="sr">Druh výzkumu</legend>
+      <label><input type="radio" name="verze" value="q" checked><span>Kvantitativní<i class="sr"> výzkum</i></span></label>
+      <label><input type="radio" name="verze" value="k"><span>Kvalitativní<i class="sr"> výzkum</i></span></label>
+      <label><input type="radio" name="verze" value="p"><span>Přehledová<i class="sr"> práce</i></span></label>
+    </fieldset>
+    <div class="hlavicka-vpravo">
+      <div id="stav-ulozeni" class="stav-ulozeni"></div>
+      <button type="button" id="krok-zpet" class="jen-ikona" title="Vrátit poslední změnu (Ctrl+Z)" aria-label="Vrátit poslední změnu" disabled></button>
+      <button type="button" id="krok-znovu" class="jen-ikona" title="Zopakovat vrácenou změnu (Ctrl+Y)" aria-label="Zopakovat vrácenou změnu" disabled></button>
+      <details class="nabidka" id="nabidka-soubor">
+        <summary>Listy a soubory</summary>
+        <div class="nabidka-obsah">
+          <h2>Listy v tomto prohlížeči</h2>
+          <button type="button" id="moje-listy">Všechny listy</button>
+          <button type="button" id="novy-list">Nový prázdný list</button>
+          <button type="button" id="starsi-verze">Starší verze tohoto listu</button>
+          <button type="button" id="prevzit-predchozi" hidden>Převzít listy z předchozí verze stránky</button>
+          <h2>Odkazy</h2>
+          <button type="button" id="zprava-vedouci">Zkopírovat zprávu pro vedoucí</button>
+          <button type="button" id="odkaz-obe">Zkopírovat společný odkaz na všechny druhy výzkumu</button>
+          <button type="button" id="porovnat">Porovnat s jiným odkazem</button>
+          <button type="button" id="sloucit">Převzít komentáře z jiného odkazu</button>
+          <h2>Soubory</h2>
+          <button type="button" id="stahnout-word">Stáhnout pro Word</button>
+          <button type="button" id="ulozit-soubor">Uložit zálohu do souboru</button>
+          <button type="button" id="nacist-soubor">Načíst zálohu ze souboru</button>
+          <h2>Mazání</h2>
+          <button type="button" id="vymazat" class="maze">Vymazat tento list</button>
+          <button type="button" id="smazat-data" class="maze">Smazat data z tohoto prohlížeče</button>
+        </div>
+      </details>
+      <button type="button" id="odkaz" class="hlavni"></button>
+    </div>
+  </div>
+</header>
+<input type="file" id="soubor-vstup" accept=".json,application/json" hidden>
+
+<div class="pas no-print" id="pas">
+  <button type="button" id="pas-zpet" aria-label="Předchozí oddíl"></button>
+  <button type="button" id="pas-oddily" aria-expanded="false" aria-controls="rejstrik"><span id="pas-nazev">Oddíly</span><span id="pas-pocet" class="pocet-pole"></span></button>
+  <button type="button" id="pas-dal" aria-label="Další oddíl"></button>
+</div>
+
+<div class="nahled-lista no-print" id="nahled-lista" hidden>
+  <button type="button" id="nahled-zpet">Zpět k vyplňování</button>
+  <button type="button" id="vytisknout" class="hlavni">Vytisknout nebo uložit PDF</button>
+</div>
+
+<div class="obsah no-print">
+  <div class="tb-list-hlava"><h2 id="tb-list-nazev" tabindex="-1"></h2><button type="button" id="tb-list-zavrit">Zavřít</button></div>
+  <nav id="rejstrik" class="rejstrik" aria-label="Oddíly a nástroje">
+    <div class="rejstrik-hlava"><b>Oddíly a nástroje</b><button type="button" id="rejstrik-zavrit" class="jen-ikona" aria-label="Zavřít"></button></div>
+    <fieldset class="rezim-prepinac">
+      <legend class="sr">Jak se list ukazuje</legend>
+      <label><input type="radio" name="rezim" value="mapa"><span id="rezim-pohled">Mapa</span></label>
+      <label><input type="radio" name="rezim" value="klasicky"><span>Klasický režim</span></label>
+    </fieldset>
+    <ol id="oddily" class="oddily"></ol>
+    <h2 id="nastroje-nadpis">Nástroje</h2>
+    <div id="nastroje-nabidka" class="rejstrik-skupina nastroje-nabidka" role="group" aria-labelledby="nastroje-nadpis"></div>
+    <h2 id="vystupy-nadpis">Výstupy</h2>
+    <div id="vystupy-nabidka" class="rejstrik-skupina vystupy-nabidka" role="group" aria-labelledby="vystupy-nadpis"></div>
+    <h2 id="list-nadpis">List</h2>
+    <div class="rejstrik-skupina" role="group" aria-labelledby="list-nadpis" id="list-nabidka"></div>
+  </nav>
+
+  <div class="stred">
+    <div id="pruh" class="pruh" role="region" aria-label="Oznámení" hidden></div>
+    <div id="prevod" class="pruh prevod-karta no-print" role="region" aria-label="List z předchozí verze stránky" hidden></div>
+    <main id="formular" tabindex="-1"></main>
+  </div>
+
+  <aside id="okraj" class="okraj" aria-label="Komentáře a kontrola"></aside>
+</div>
+
+<div id="tisk"></div>
+<div id="zprava" class="zprava no-print" hidden></div>
+
+<dialog id="uvod" class="no-print" aria-labelledby="uvod-titulek"></dialog>
+
+<dialog id="vlozit-odkaz" class="no-print maly" aria-labelledby="vlozit-titulek">
+  <h2 id="vlozit-titulek"></h2>
+  <p></p>
+  <textarea rows="4" aria-label="Odkaz"></textarea>
+  <div class="dialog-tlacitka">
+    <button type="button" class="ok hlavni">Pokračovat</button>
+    <button type="button" class="zrusit">Zrušit</button>
+  </div>
+</dialog>
+
+<dialog id="dag-dialog" class="no-print velky" aria-labelledby="dag-titulek">
+  <div class="dag-hlava">
+    <div>
+      <h2 id="dag-titulek">DAG v editoru DAGitty</h2>
+      <p class="dag-navod">Kliknutím do plochy přidáte proměnnou, kliknutím na dvě proměnné šipku mezi nimi. Vybranou proměnnou
+        označíte v panelu Variable: <i>exposure</i> (X, prediktor), <i>outcome</i> (Y, závislá proměnná), <i>adjusted</i>
+        (kontrolovaná), <i>unobserved</i> (neměřená). Kód z dagitty.net vložte do pole Model code a klikněte na Update DAG.</p>
+    </div>
+    <div class="dialog-tlacitka">
+      <button type="button" id="dag-pouzit" class="hlavni">Vložit do listu</button>
+      <button type="button" id="dag-odebrat">Odebrat DAG z listu</button>
+      <button type="button" id="dag-zrusit">Zavřít</button>
+    </div>
+  </div>
+  <p id="dag-hlaseni" class="dag-hlaseni" role="status" aria-live="polite"></p>
+  <iframe id="dag-editor" title="Editor DAGitty" sandbox="allow-scripts allow-modals allow-downloads allow-popups"></iframe>
+  <p class="citace">Editor DAGitty 3.1 (Johannes Textor a Benito van der Zander), licence GNU GPL,
+    <a href="https://github.com/jtextor/dagitty" target="_blank" rel="noopener">zdrojový kód</a>.</p>
+</dialog>
+
+<dialog id="nastroj-dialog" class="no-print stredni" aria-labelledby="nastroj-titulek">
+  <div class="nastroj-hlava">
+    <h2 id="nastroj-titulek" tabindex="-1"></h2>
+    <button type="button" class="zavrit jen-ikona" aria-label="Zavřít"></button>
+  </div>
+  <div id="nastroj-obsah"></div>
+</dialog>
+
+<footer class="paticka no-print">
+  <p>Autor: Mgr. Martin Máčel · <button type="button" id="o-strance" class="odkazove">O stránce, ukládání a zdrojích</button></p>
+</footer>
+
+<noscript><p class="bez-js">Stránka potřebuje JavaScript. Zapněte ho v nastavení prohlížeče.</p></noscript>
+
+<script src="list_data.js?v=6aba70a8"></script>
+<script src="dag.js?v=243ca9e2"></script>
+<script src="power.js?v=6e948de5"></script>
+<script src="app.js?v=9e7ac9d9"></script>
+<script src="tisk.js?v=5e889265"></script>
+<script src="formular.js?v=0467bf0c"></script>
+<script src="navigace.js?v=9c037e48"></script>
+<script src="komentare.js?v=bd2a40c1"></script>
+<script src="nastroje.js?v=04104d0d"></script>
+<script src="dageditor.js?v=3e343dfb"></script>
+<script src="doplnitdag.js?v=c0107753"></script>
+<script src="mereni.js?v=a16f12ad"></script>
+<script src="sila.js?v=ea429066"></script>
+<script src="simulace.js?v=c77e5da9"></script>
+<script src="vybertestu.js?v=b03a298b"></script>
+<script src="predregistrace.js?v=2808819e"></script>
+<script src="zapis.js?v=e0b30e86"></script>
+<script src="scenar.js?v=3d596325"></script>
+<script src="rozhovory.js?v=5c145a6d"></script>
+<script src="kodovani.js?v=df9d2568"></script>
+<script src="mapa.js?v=dc5abc6d"></script>
+<script src="reserse.js?v=8c578f07"></script>
+<script src="studie.js?v=a1aa7db3"></script>
+<script src="tok.js?v=7a48d435"></script>
+<script src="harmonogram.js?v=b787d97d"></script>
+<script src="denik.js?v=c432c41d"></script>
+<script src="plan.js?v=cbbfd0ca"></script>
+<script src="konzultace.js?v=e29f2d0c"></script>
+<script src="metoda.js?v=a837a1bd"></script>
+<script src="word.js?v=69e4d033"></script>
+<script src="prehled.js?v=b87d5896"></script>
+<script src="listy.js?v=0765d388"></script>
+<script src="porovnani.js?v=54987bc7"></script>
+<script src="kontrola.js?v=d2d34837"></script>
+<script src="prevod.js?v=9259b4d8"></script>
+<script src="otazky_data.js?v=d656af9b"></script>
+<script src="otazky.js?v=8c077e2e"></script>
+<script src="pohled_mapa.js?v=082a0fca"></script>
+<script src="pohled_cesta.js?v=263feba7"></script>
+<script src="pohled_etapy.js?v=6c66f6c9"></script>
+<script src="tabule.js?v=8766f224"></script>
+<script src="pruvodce.js?v=199db744"></script>
+<script src="uvod.js?v=f692d56a"></script>
+</body>
+</html>

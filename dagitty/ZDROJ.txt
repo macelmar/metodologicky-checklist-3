@@ -1,0 +1,11 @@
+DAGitty 3.1 – grafický editor kauzálních diagramů (složka gui/ repozitáře DAGitty)
+Zdroj:    https://github.com/jtextor/dagitty, commit 92dcf5f348f82934196457a151b4a88f8110b257 (stažen 2026-12-16)
+Autoři:   Johannes Textor, Benito van der Zander
+Licence:  GNU GPL verze 2 nebo pozdější (hlavička dags.html), plné znění v LICENSE.txt
+Úpravy:   soubory DAGitty jsou beze změn; vynechán je jen publish.html (zveřejnění modelu na dagitty.net).
+          Přidané soubory: editor.html = dags.html, v hlavičce navíc Content-Security-Policy a na konci <script src="most.js">;
+          most.js předává kód modelu mezi editorem a stránkou, zneškodní HTML v názvech proměnných, dopočítá okraj plochy, skryje
+          položky menu, které by kontaktovaly dagitty.net, a odkaz na manuál vede na dagitty.net.
+Citace:   Textor, J., van der Zander, B., Gilthorpe, M. S., Liśkiewicz, M., & Ellison, G. T. H. (2016). Robust causal
+          inference using directed acyclic graphs: The R package 'dagitty'. International Journal of Epidemiology,
+          45(6), 1887–1894. https://doi.org/10.1093/ije/dyw341
